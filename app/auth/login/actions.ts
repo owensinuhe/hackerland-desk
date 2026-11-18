@@ -1,6 +1,6 @@
 "use server";
 
-import { redirect } from "next/navigation";
+import { redirect, RedirectType } from "next/navigation";
 import { APIError } from "better-auth/api";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
@@ -32,5 +32,5 @@ export async function login(
     throw err;
   }
 
-  redirect("/dashboard"); // fuera del try: redirect funciona lanzando un aviso interno
+  redirect("/dashboard", RedirectType.replace);
 }

@@ -21,3 +21,4 @@ async function UserInfo() {
   const { user } = await requireSession();
   return <p className="mt-2 text-sm opacity-70">Hola, {user.name} · rol: {user.role}</p>;
 }
+

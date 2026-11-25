@@ -19,15 +19,15 @@ import {
 // Módulos del panel (todos cuelgan de /dashboard → los protege proxy.ts)
 const navigation = [
   { name: "Inicio", href: "/dashboard", icon: HomeIcon },
-  { name: "Clientes", href: "/dashboard/clientes", icon: UsersIcon },
-  { name: "Servicios", href: "/dashboard/servicios", icon: WifiIcon },
+  { name: "Clientes", href: "/dashboard/customers", icon: UsersIcon },
+  { name: "Servicios", href: "/dashboard/services", icon: WifiIcon },
   { name: "Tickets", href: "/dashboard/tickets", icon: TicketIcon },
-  { name: "Red / Nodos", href: "/dashboard/red", icon: SignalIcon },
-  { name: "Equipos", href: "/dashboard/equipos", icon: CpuChipIcon },
-  { name: "Planes", href: "/dashboard/planes", icon: RectangleStackIcon },
-  { name: "Reportería", href: "/dashboard/reportes", icon: ChartBarIcon },
-  { name: "Pagos", href: "/dashboard/pagos", icon: BanknotesIcon },
-  { name: "Usuarios", href: "/dashboard/usuarios", icon: ShieldCheckIcon },
+  { name: "Red / Nodos", href: "/dashboard/network", icon: SignalIcon },
+  { name: "Equipos", href: "/dashboard/equipment", icon: CpuChipIcon },
+  { name: "Planes", href: "/dashboard/plans", icon: RectangleStackIcon },
+  { name: "Reportería", href: "/dashboard/reports", icon: ChartBarIcon },
+  { name: "Pagos", href: "/dashboard/payments", icon: BanknotesIcon },
+  { name: "Usuarios", href: "/dashboard/users", icon: ShieldCheckIcon },
 ];
 
 type Props = { onLinkClick?: () => void };

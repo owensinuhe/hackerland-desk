@@ -2,9 +2,16 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as authSchema from "./schema/auth";
 import * as locationsSchema from "./schema/locations";
+import * as networkSchema from "./schema/network";
+import * as plansSchema from "./schema/plans";
+import * as customersSchema from "./schema/customers";
+import * as servicesSchema from "./schema/services";
+import * as ticketsSchema from "./schema/tickets";
+import * as devicesSchema from "./schema/devices";
 
 // Todas las tablas juntas, para que Drizzle y Better Auth las conozcan.
-export const schema = { ...authSchema, ...locationsSchema };
+export const schema = { ...authSchema, ...locationsSchema, ...customersSchema, ...networkSchema, ...plansSchema, ...servicesSchema
+, ...ticketsSchema, ...devicesSchema };
 
 // En desarrollo Next recarga los archivos al guardar; guardamos el pool
 // en globalThis para no abrir una conexión nueva en cada recarga.

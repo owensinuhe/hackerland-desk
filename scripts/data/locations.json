@@ -1,0 +1,1568 @@
+{
+  "departments": [
+    {
+      "code": "01",
+      "name": "Atlántida"
+    },
+    {
+      "code": "02",
+      "name": "Colón"
+    },
+    {
+      "code": "03",
+      "name": "Comayagua"
+    },
+    {
+      "code": "04",
+      "name": "Copán"
+    },
+    {
+      "code": "05",
+      "name": "Cortés"
+    },
+    {
+      "code": "06",
+      "name": "Choluteca"
+    },
+    {
+      "code": "07",
+      "name": "El Paraíso"
+    },
+    {
+      "code": "08",
+      "name": "Francisco Morazán"
+    },
+    {
+      "code": "09",
+      "name": "Gracias a Dios"
+    },
+    {
+      "code": "10",
+      "name": "Intibucá"
+    },
+    {
+      "code": "11",
+      "name": "Islas de la Bahía"
+    },
+    {
+      "code": "12",
+      "name": "La Paz"
+    },
+    {
+      "code": "13",
+      "name": "Lempira"
+    },
+    {
+      "code": "14",
+      "name": "Ocotepeque"
+    },
+    {
+      "code": "15",
+      "name": "Olancho"
+    },
+    {
+      "code": "16",
+      "name": "Santa Bárbara"
+    },
+    {
+      "code": "17",
+      "name": "Valle"
+    },
+    {
+      "code": "18",
+      "name": "Yoro"
+    }
+  ],
+  "municipalities": [
+    {
+      "code": "0101",
+      "departmentCode": "01",
+      "name": "La Ceiba"
+    },
+    {
+      "code": "0102",
+      "departmentCode": "01",
+      "name": "El Porvenir"
+    },
+    {
+      "code": "0103",
+      "departmentCode": "01",
+      "name": "Esparta"
+    },
+    {
+      "code": "0104",
+      "departmentCode": "01",
+      "name": "Jutiapa"
+    },
+    {
+      "code": "0105",
+      "departmentCode": "01",
+      "name": "La Masica"
+    },
+    {
+      "code": "0106",
+      "departmentCode": "01",
+      "name": "San Francisco"
+    },
+    {
+      "code": "0107",
+      "departmentCode": "01",
+      "name": "Tela"
+    },
+    {
+      "code": "0108",
+      "departmentCode": "01",
+      "name": "Arizona"
+    },
+    {
+      "code": "0201",
+      "departmentCode": "02",
+      "name": "Trujillo"
+    },
+    {
+      "code": "0202",
+      "departmentCode": "02",
+      "name": "Balfate"
+    },
+    {
+      "code": "0203",
+      "departmentCode": "02",
+      "name": "Iriona"
+    },
+    {
+      "code": "0204",
+      "departmentCode": "02",
+      "name": "Limón"
+    },
+    {
+      "code": "0205",
+      "departmentCode": "02",
+      "name": "Sabá"
+    },
+    {
+      "code": "0206",
+      "departmentCode": "02",
+      "name": "Santa Fe"
+    },
+    {
+      "code": "0207",
+      "departmentCode": "02",
+      "name": "Santa Rosa del Aguán"
+    },
+    {
+      "code": "0208",
+      "departmentCode": "02",
+      "name": "Sonaguera"
+    },
+    {
+      "code": "0209",
+      "departmentCode": "02",
+      "name": "Tocoa"
+    },
+    {
+      "code": "0210",
+      "departmentCode": "02",
+      "name": "Bonito Oriental"
+    },
+    {
+      "code": "0301",
+      "departmentCode": "03",
+      "name": "Comayagua"
+    },
+    {
+      "code": "0302",
+      "departmentCode": "03",
+      "name": "Ajuterique"
+    },
+    {
+      "code": "0303",
+      "departmentCode": "03",
+      "name": "El Rosario"
+    },
+    {
+      "code": "0304",
+      "departmentCode": "03",
+      "name": "Esquías"
+    },
+    {
+      "code": "0305",
+      "departmentCode": "03",
+      "name": "Humuya"
+    },
+    {
+      "code": "0306",
+      "departmentCode": "03",
+      "name": "La Libertad"
+    },
+    {
+      "code": "0307",
+      "departmentCode": "03",
+      "name": "Lamaní"
+    },
+    {
+      "code": "0308",
+      "departmentCode": "03",
+      "name": "La Trinidad"
+    },
+    {
+      "code": "0309",
+      "departmentCode": "03",
+      "name": "Lejamaní"
+    },
+    {
+      "code": "0310",
+      "departmentCode": "03",
+      "name": "Meámbar"
+    },
+    {
+      "code": "0311",
+      "departmentCode": "03",
+      "name": "Minas de Oro"
+    },
+    {
+      "code": "0312",
+      "departmentCode": "03",
+      "name": "Ojos de Agua"
+    },
+    {
+      "code": "0313",
+      "departmentCode": "03",
+      "name": "San Jerónimo"
+    },
+    {
+      "code": "0314",
+      "departmentCode": "03",
+      "name": "San José de Comayagua"
+    },
+    {
+      "code": "0315",
+      "departmentCode": "03",
+      "name": "San José del Potrero"
+    },
+    {
+      "code": "0316",
+      "departmentCode": "03",
+      "name": "San Luis"
+    },
+    {
+      "code": "0317",
+      "departmentCode": "03",
+      "name": "San Sebastián"
+    },
+    {
+      "code": "0318",
+      "departmentCode": "03",
+      "name": "Siguatepeque"
+    },
+    {
+      "code": "0319",
+      "departmentCode": "03",
+      "name": "Villa de San Antonio"
+    },
+    {
+      "code": "0320",
+      "departmentCode": "03",
+      "name": "Las Lajas"
+    },
+    {
+      "code": "0321",
+      "departmentCode": "03",
+      "name": "Taulabé"
+    },
+    {
+      "code": "0401",
+      "departmentCode": "04",
+      "name": "Santa Rosa de Copán"
+    },
+    {
+      "code": "0402",
+      "departmentCode": "04",
+      "name": "Cabañas"
+    },
+    {
+      "code": "0403",
+      "departmentCode": "04",
+      "name": "Concepción"
+    },
+    {
+      "code": "0404",
+      "departmentCode": "04",
+      "name": "Copán Ruinas"
+    },
+    {
+      "code": "0405",
+      "departmentCode": "04",
+      "name": "Corquín"
+    },
+    {
+      "code": "0406",
+      "departmentCode": "04",
+      "name": "Cucuyagua"
+    },
+    {
+      "code": "0407",
+      "departmentCode": "04",
+      "name": "Dolores"
+    },
+    {
+      "code": "0408",
+      "departmentCode": "04",
+      "name": "Dulce Nombre"
+    },
+    {
+      "code": "0409",
+      "departmentCode": "04",
+      "name": "El Paraíso"
+    },
+    {
+      "code": "0410",
+      "departmentCode": "04",
+      "name": "Florida"
+    },
+    {
+      "code": "0411",
+      "departmentCode": "04",
+      "name": "La Jigua"
+    },
+    {
+      "code": "0412",
+      "departmentCode": "04",
+      "name": "La Unión"
+    },
+    {
+      "code": "0413",
+      "departmentCode": "04",
+      "name": "Nueva Arcadia"
+    },
+    {
+      "code": "0414",
+      "departmentCode": "04",
+      "name": "San Agustín"
+    },
+    {
+      "code": "0415",
+      "departmentCode": "04",
+      "name": "San Antonio"
+    },
+    {
+      "code": "0416",
+      "departmentCode": "04",
+      "name": "San Jerónimo"
+    },
+    {
+      "code": "0417",
+      "departmentCode": "04",
+      "name": "San José"
+    },
+    {
+      "code": "0418",
+      "departmentCode": "04",
+      "name": "San Juan de Opoa"
+    },
+    {
+      "code": "0419",
+      "departmentCode": "04",
+      "name": "San Nicolás"
+    },
+    {
+      "code": "0420",
+      "departmentCode": "04",
+      "name": "San Pedro"
+    },
+    {
+      "code": "0421",
+      "departmentCode": "04",
+      "name": "Santa Rita"
+    },
+    {
+      "code": "0422",
+      "departmentCode": "04",
+      "name": "Trinidad"
+    },
+    {
+      "code": "0423",
+      "departmentCode": "04",
+      "name": "Veracruz"
+    },
+    {
+      "code": "0501",
+      "departmentCode": "05",
+      "name": "San Pedro Sula"
+    },
+    {
+      "code": "0502",
+      "departmentCode": "05",
+      "name": "Choloma"
+    },
+    {
+      "code": "0503",
+      "departmentCode": "05",
+      "name": "Omoa"
+    },
+    {
+      "code": "0504",
+      "departmentCode": "05",
+      "name": "Pimienta"
+    },
+    {
+      "code": "0505",
+      "departmentCode": "05",
+      "name": "Potrerillos"
+    },
+    {
+      "code": "0506",
+      "departmentCode": "05",
+      "name": "Puerto Cortés"
+    },
+    {
+      "code": "0507",
+      "departmentCode": "05",
+      "name": "San Antonio de Cortés"
+    },
+    {
+      "code": "0508",
+      "departmentCode": "05",
+      "name": "San Francisco de Yojoa"
+    },
+    {
+      "code": "0509",
+      "departmentCode": "05",
+      "name": "San Manuel"
+    },
+    {
+      "code": "0510",
+      "departmentCode": "05",
+      "name": "Santa Cruz de Yojoa"
+    },
+    {
+      "code": "0511",
+      "departmentCode": "05",
+      "name": "Villanueva"
+    },
+    {
+      "code": "0512",
+      "departmentCode": "05",
+      "name": "La Lima"
+    },
+    {
+      "code": "0601",
+      "departmentCode": "06",
+      "name": "Choluteca"
+    },
+    {
+      "code": "0602",
+      "departmentCode": "06",
+      "name": "Apacilagua"
+    },
+    {
+      "code": "0603",
+      "departmentCode": "06",
+      "name": "Concepción de María"
+    },
+    {
+      "code": "0604",
+      "departmentCode": "06",
+      "name": "Duyure"
+    },
+    {
+      "code": "0605",
+      "departmentCode": "06",
+      "name": "El Corpus"
+    },
+    {
+      "code": "0606",
+      "departmentCode": "06",
+      "name": "El Triunfo"
+    },
+    {
+      "code": "0607",
+      "departmentCode": "06",
+      "name": "Marcovia"
+    },
+    {
+      "code": "0608",
+      "departmentCode": "06",
+      "name": "Morolica"
+    },
+    {
+      "code": "0609",
+      "departmentCode": "06",
+      "name": "Namasigue"
+    },
+    {
+      "code": "0610",
+      "departmentCode": "06",
+      "name": "Orocuina"
+    },
+    {
+      "code": "0611",
+      "departmentCode": "06",
+      "name": "Pespire"
+    },
+    {
+      "code": "0612",
+      "departmentCode": "06",
+      "name": "San Antonio de Flores"
+    },
+    {
+      "code": "0613",
+      "departmentCode": "06",
+      "name": "San Isidro"
+    },
+    {
+      "code": "0614",
+      "departmentCode": "06",
+      "name": "San José"
+    },
+    {
+      "code": "0615",
+      "departmentCode": "06",
+      "name": "San Marcos de Colón"
+    },
+    {
+      "code": "0616",
+      "departmentCode": "06",
+      "name": "Santa Ana de Yusguare"
+    },
+    {
+      "code": "0701",
+      "departmentCode": "07",
+      "name": "Yuscarán"
+    },
+    {
+      "code": "0702",
+      "departmentCode": "07",
+      "name": "Alauca"
+    },
+    {
+      "code": "0703",
+      "departmentCode": "07",
+      "name": "Danlí"
+    },
+    {
+      "code": "0704",
+      "departmentCode": "07",
+      "name": "El Paraíso"
+    },
+    {
+      "code": "0705",
+      "departmentCode": "07",
+      "name": "Güinope"
+    },
+    {
+      "code": "0706",
+      "departmentCode": "07",
+      "name": "Jacaleapa"
+    },
+    {
+      "code": "0707",
+      "departmentCode": "07",
+      "name": "Liure"
+    },
+    {
+      "code": "0708",
+      "departmentCode": "07",
+      "name": "Morocelí"
+    },
+    {
+      "code": "0709",
+      "departmentCode": "07",
+      "name": "Oropolí"
+    },
+    {
+      "code": "0710",
+      "departmentCode": "07",
+      "name": "Potrerillos"
+    },
+    {
+      "code": "0711",
+      "departmentCode": "07",
+      "name": "San Antonio de Flores"
+    },
+    {
+      "code": "0712",
+      "departmentCode": "07",
+      "name": "San Lucas"
+    },
+    {
+      "code": "0713",
+      "departmentCode": "07",
+      "name": "San Matías"
+    },
+    {
+      "code": "0714",
+      "departmentCode": "07",
+      "name": "Soledad"
+    },
+    {
+      "code": "0715",
+      "departmentCode": "07",
+      "name": "Teupasenti"
+    },
+    {
+      "code": "0716",
+      "departmentCode": "07",
+      "name": "Texiguat"
+    },
+    {
+      "code": "0717",
+      "departmentCode": "07",
+      "name": "Vado Ancho"
+    },
+    {
+      "code": "0718",
+      "departmentCode": "07",
+      "name": "Yauyupe"
+    },
+    {
+      "code": "0719",
+      "departmentCode": "07",
+      "name": "Trojes"
+    },
+    {
+      "code": "0801",
+      "departmentCode": "08",
+      "name": "Distrito Central"
+    },
+    {
+      "code": "0802",
+      "departmentCode": "08",
+      "name": "Alubarén"
+    },
+    {
+      "code": "0803",
+      "departmentCode": "08",
+      "name": "Cedros"
+    },
+    {
+      "code": "0804",
+      "departmentCode": "08",
+      "name": "Curarén"
+    },
+    {
+      "code": "0805",
+      "departmentCode": "08",
+      "name": "El Porvenir"
+    },
+    {
+      "code": "0806",
+      "departmentCode": "08",
+      "name": "Guaimaca"
+    },
+    {
+      "code": "0807",
+      "departmentCode": "08",
+      "name": "La Libertad"
+    },
+    {
+      "code": "0808",
+      "departmentCode": "08",
+      "name": "La Venta"
+    },
+    {
+      "code": "0809",
+      "departmentCode": "08",
+      "name": "Lepaterique"
+    },
+    {
+      "code": "0810",
+      "departmentCode": "08",
+      "name": "Maraita"
+    },
+    {
+      "code": "0811",
+      "departmentCode": "08",
+      "name": "Maralé"
+    },
+    {
+      "code": "0812",
+      "departmentCode": "08",
+      "name": "Nueva Armenia"
+    },
+    {
+      "code": "0813",
+      "departmentCode": "08",
+      "name": "Ojojona"
+    },
+    {
+      "code": "0814",
+      "departmentCode": "08",
+      "name": "Orica"
+    },
+    {
+      "code": "0815",
+      "departmentCode": "08",
+      "name": "Reitoca"
+    },
+    {
+      "code": "0816",
+      "departmentCode": "08",
+      "name": "Sabanagrande"
+    },
+    {
+      "code": "0817",
+      "departmentCode": "08",
+      "name": "San Antonio de Oriente"
+    },
+    {
+      "code": "0818",
+      "departmentCode": "08",
+      "name": "San Buenaventura"
+    },
+    {
+      "code": "0819",
+      "departmentCode": "08",
+      "name": "San Ignacio"
+    },
+    {
+      "code": "0820",
+      "departmentCode": "08",
+      "name": "San Juan de Flores"
+    },
+    {
+      "code": "0821",
+      "departmentCode": "08",
+      "name": "San Miguelito"
+    },
+    {
+      "code": "0822",
+      "departmentCode": "08",
+      "name": "Santa Ana"
+    },
+    {
+      "code": "0823",
+      "departmentCode": "08",
+      "name": "Santa Lucía"
+    },
+    {
+      "code": "0824",
+      "departmentCode": "08",
+      "name": "Talanga"
+    },
+    {
+      "code": "0825",
+      "departmentCode": "08",
+      "name": "Tatumbla"
+    },
+    {
+      "code": "0826",
+      "departmentCode": "08",
+      "name": "Valle de Ángeles"
+    },
+    {
+      "code": "0827",
+      "departmentCode": "08",
+      "name": "Villa de San Francisco"
+    },
+    {
+      "code": "0828",
+      "departmentCode": "08",
+      "name": "Vallecillo"
+    },
+    {
+      "code": "0901",
+      "departmentCode": "09",
+      "name": "Puerto Lempira"
+    },
+    {
+      "code": "0902",
+      "departmentCode": "09",
+      "name": "Brus Laguna"
+    },
+    {
+      "code": "0903",
+      "departmentCode": "09",
+      "name": "Ahuas"
+    },
+    {
+      "code": "0904",
+      "departmentCode": "09",
+      "name": "Juan Francisco Bulnes"
+    },
+    {
+      "code": "0905",
+      "departmentCode": "09",
+      "name": "Ramón Villeda Morales"
+    },
+    {
+      "code": "0906",
+      "departmentCode": "09",
+      "name": "Wampusirpi"
+    },
+    {
+      "code": "1001",
+      "departmentCode": "10",
+      "name": "La Esperanza"
+    },
+    {
+      "code": "1002",
+      "departmentCode": "10",
+      "name": "Camasca"
+    },
+    {
+      "code": "1003",
+      "departmentCode": "10",
+      "name": "Colomoncagua"
+    },
+    {
+      "code": "1004",
+      "departmentCode": "10",
+      "name": "Concepción"
+    },
+    {
+      "code": "1005",
+      "departmentCode": "10",
+      "name": "Dolores"
+    },
+    {
+      "code": "1006",
+      "departmentCode": "10",
+      "name": "Intibucá"
+    },
+    {
+      "code": "1007",
+      "departmentCode": "10",
+      "name": "Jesús de Otoro"
+    },
+    {
+      "code": "1008",
+      "departmentCode": "10",
+      "name": "Magdalena"
+    },
+    {
+      "code": "1009",
+      "departmentCode": "10",
+      "name": "Masaguara"
+    },
+    {
+      "code": "1010",
+      "departmentCode": "10",
+      "name": "San Antonio"
+    },
+    {
+      "code": "1011",
+      "departmentCode": "10",
+      "name": "San Isidro"
+    },
+    {
+      "code": "1012",
+      "departmentCode": "10",
+      "name": "San Juan"
+    },
+    {
+      "code": "1013",
+      "departmentCode": "10",
+      "name": "San Marcos de la Sierra"
+    },
+    {
+      "code": "1014",
+      "departmentCode": "10",
+      "name": "San Miguelito"
+    },
+    {
+      "code": "1015",
+      "departmentCode": "10",
+      "name": "Santa Lucía"
+    },
+    {
+      "code": "1016",
+      "departmentCode": "10",
+      "name": "Yamaranguila"
+    },
+    {
+      "code": "1017",
+      "departmentCode": "10",
+      "name": "San Francisco de Opalaca"
+    },
+    {
+      "code": "1101",
+      "departmentCode": "11",
+      "name": "Roatán"
+    },
+    {
+      "code": "1102",
+      "departmentCode": "11",
+      "name": "Guanaja"
+    },
+    {
+      "code": "1103",
+      "departmentCode": "11",
+      "name": "José Santos Guardiola"
+    },
+    {
+      "code": "1104",
+      "departmentCode": "11",
+      "name": "Utila"
+    },
+    {
+      "code": "1201",
+      "departmentCode": "12",
+      "name": "La Paz"
+    },
+    {
+      "code": "1202",
+      "departmentCode": "12",
+      "name": "Aguanqueterique"
+    },
+    {
+      "code": "1203",
+      "departmentCode": "12",
+      "name": "Cabañas"
+    },
+    {
+      "code": "1204",
+      "departmentCode": "12",
+      "name": "Cane"
+    },
+    {
+      "code": "1205",
+      "departmentCode": "12",
+      "name": "Chinacla"
+    },
+    {
+      "code": "1206",
+      "departmentCode": "12",
+      "name": "Guajiquiro"
+    },
+    {
+      "code": "1207",
+      "departmentCode": "12",
+      "name": "Lauterique"
+    },
+    {
+      "code": "1208",
+      "departmentCode": "12",
+      "name": "Marcala"
+    },
+    {
+      "code": "1209",
+      "departmentCode": "12",
+      "name": "Mercedes de Oriente"
+    },
+    {
+      "code": "1210",
+      "departmentCode": "12",
+      "name": "Opatoro"
+    },
+    {
+      "code": "1211",
+      "departmentCode": "12",
+      "name": "San Antonio del Norte"
+    },
+    {
+      "code": "1212",
+      "departmentCode": "12",
+      "name": "San José"
+    },
+    {
+      "code": "1213",
+      "departmentCode": "12",
+      "name": "San Juan"
+    },
+    {
+      "code": "1214",
+      "departmentCode": "12",
+      "name": "San Pedro de Tutule"
+    },
+    {
+      "code": "1215",
+      "departmentCode": "12",
+      "name": "Santa Ana"
+    },
+    {
+      "code": "1216",
+      "departmentCode": "12",
+      "name": "Santa Elena"
+    },
+    {
+      "code": "1217",
+      "departmentCode": "12",
+      "name": "Santa María"
+    },
+    {
+      "code": "1218",
+      "departmentCode": "12",
+      "name": "Santiago de Puringla"
+    },
+    {
+      "code": "1219",
+      "departmentCode": "12",
+      "name": "Yarula"
+    },
+    {
+      "code": "1301",
+      "departmentCode": "13",
+      "name": "Gracias"
+    },
+    {
+      "code": "1302",
+      "departmentCode": "13",
+      "name": "Belén"
+    },
+    {
+      "code": "1303",
+      "departmentCode": "13",
+      "name": "Candelaria"
+    },
+    {
+      "code": "1304",
+      "departmentCode": "13",
+      "name": "Cololaca"
+    },
+    {
+      "code": "1305",
+      "departmentCode": "13",
+      "name": "Erandique"
+    },
+    {
+      "code": "1306",
+      "departmentCode": "13",
+      "name": "Gualcince"
+    },
+    {
+      "code": "1307",
+      "departmentCode": "13",
+      "name": "Guarita"
+    },
+    {
+      "code": "1308",
+      "departmentCode": "13",
+      "name": "La Campa"
+    },
+    {
+      "code": "1309",
+      "departmentCode": "13",
+      "name": "La Iguala"
+    },
+    {
+      "code": "1310",
+      "departmentCode": "13",
+      "name": "Las Flores"
+    },
+    {
+      "code": "1311",
+      "departmentCode": "13",
+      "name": "La Unión"
+    },
+    {
+      "code": "1312",
+      "departmentCode": "13",
+      "name": "La Virtud"
+    },
+    {
+      "code": "1313",
+      "departmentCode": "13",
+      "name": "Lepaera"
+    },
+    {
+      "code": "1314",
+      "departmentCode": "13",
+      "name": "Mapulaca"
+    },
+    {
+      "code": "1315",
+      "departmentCode": "13",
+      "name": "Piraera"
+    },
+    {
+      "code": "1316",
+      "departmentCode": "13",
+      "name": "San Andrés"
+    },
+    {
+      "code": "1317",
+      "departmentCode": "13",
+      "name": "San Francisco"
+    },
+    {
+      "code": "1318",
+      "departmentCode": "13",
+      "name": "San Juan Guarita"
+    },
+    {
+      "code": "1319",
+      "departmentCode": "13",
+      "name": "San Manuel Colohete"
+    },
+    {
+      "code": "1320",
+      "departmentCode": "13",
+      "name": "San Rafael"
+    },
+    {
+      "code": "1321",
+      "departmentCode": "13",
+      "name": "San Sebastián"
+    },
+    {
+      "code": "1322",
+      "departmentCode": "13",
+      "name": "Santa Cruz"
+    },
+    {
+      "code": "1323",
+      "departmentCode": "13",
+      "name": "Talgua"
+    },
+    {
+      "code": "1324",
+      "departmentCode": "13",
+      "name": "Tambla"
+    },
+    {
+      "code": "1325",
+      "departmentCode": "13",
+      "name": "Tomalá"
+    },
+    {
+      "code": "1326",
+      "departmentCode": "13",
+      "name": "Valladolid"
+    },
+    {
+      "code": "1327",
+      "departmentCode": "13",
+      "name": "Virginia"
+    },
+    {
+      "code": "1328",
+      "departmentCode": "13",
+      "name": "San Marcos de Caiquín"
+    },
+    {
+      "code": "1401",
+      "departmentCode": "14",
+      "name": "Nueva Ocotepeque"
+    },
+    {
+      "code": "1402",
+      "departmentCode": "14",
+      "name": "Belén Gualcho"
+    },
+    {
+      "code": "1403",
+      "departmentCode": "14",
+      "name": "Concepción"
+    },
+    {
+      "code": "1404",
+      "departmentCode": "14",
+      "name": "Dolores Merendón"
+    },
+    {
+      "code": "1405",
+      "departmentCode": "14",
+      "name": "Fraternidad"
+    },
+    {
+      "code": "1406",
+      "departmentCode": "14",
+      "name": "La Encarnación"
+    },
+    {
+      "code": "1407",
+      "departmentCode": "14",
+      "name": "La Labor"
+    },
+    {
+      "code": "1408",
+      "departmentCode": "14",
+      "name": "Lucerna"
+    },
+    {
+      "code": "1409",
+      "departmentCode": "14",
+      "name": "Mercedes"
+    },
+    {
+      "code": "1410",
+      "departmentCode": "14",
+      "name": "San Fernando"
+    },
+    {
+      "code": "1411",
+      "departmentCode": "14",
+      "name": "San Francisco del Valle"
+    },
+    {
+      "code": "1412",
+      "departmentCode": "14",
+      "name": "San Jorge"
+    },
+    {
+      "code": "1413",
+      "departmentCode": "14",
+      "name": "San Marcos"
+    },
+    {
+      "code": "1414",
+      "departmentCode": "14",
+      "name": "Santa Fe"
+    },
+    {
+      "code": "1415",
+      "departmentCode": "14",
+      "name": "Sensenti"
+    },
+    {
+      "code": "1416",
+      "departmentCode": "14",
+      "name": "Sinuapa"
+    },
+    {
+      "code": "1501",
+      "departmentCode": "15",
+      "name": "Juticalpa"
+    },
+    {
+      "code": "1502",
+      "departmentCode": "15",
+      "name": "Campamento"
+    },
+    {
+      "code": "1503",
+      "departmentCode": "15",
+      "name": "Catacamas"
+    },
+    {
+      "code": "1504",
+      "departmentCode": "15",
+      "name": "Concordia"
+    },
+    {
+      "code": "1505",
+      "departmentCode": "15",
+      "name": "Dulce Nombre de Culmí"
+    },
+    {
+      "code": "1506",
+      "departmentCode": "15",
+      "name": "El Rosario"
+    },
+    {
+      "code": "1507",
+      "departmentCode": "15",
+      "name": "Esquipulas del Norte"
+    },
+    {
+      "code": "1508",
+      "departmentCode": "15",
+      "name": "Gualaco"
+    },
+    {
+      "code": "1509",
+      "departmentCode": "15",
+      "name": "Guarizama"
+    },
+    {
+      "code": "1510",
+      "departmentCode": "15",
+      "name": "Guata"
+    },
+    {
+      "code": "1511",
+      "departmentCode": "15",
+      "name": "Guayape"
+    },
+    {
+      "code": "1512",
+      "departmentCode": "15",
+      "name": "Jano"
+    },
+    {
+      "code": "1513",
+      "departmentCode": "15",
+      "name": "La Unión"
+    },
+    {
+      "code": "1514",
+      "departmentCode": "15",
+      "name": "Mangulile"
+    },
+    {
+      "code": "1515",
+      "departmentCode": "15",
+      "name": "Manto"
+    },
+    {
+      "code": "1516",
+      "departmentCode": "15",
+      "name": "Salamá"
+    },
+    {
+      "code": "1517",
+      "departmentCode": "15",
+      "name": "San Esteban"
+    },
+    {
+      "code": "1518",
+      "departmentCode": "15",
+      "name": "San Francisco de Becerra"
+    },
+    {
+      "code": "1519",
+      "departmentCode": "15",
+      "name": "San Francisco de la Paz"
+    },
+    {
+      "code": "1520",
+      "departmentCode": "15",
+      "name": "Santa María del Real"
+    },
+    {
+      "code": "1521",
+      "departmentCode": "15",
+      "name": "Silca"
+    },
+    {
+      "code": "1522",
+      "departmentCode": "15",
+      "name": "Yocón"
+    },
+    {
+      "code": "1523",
+      "departmentCode": "15",
+      "name": "Patuca"
+    },
+    {
+      "code": "1601",
+      "departmentCode": "16",
+      "name": "Santa Bárbara"
+    },
+    {
+      "code": "1602",
+      "departmentCode": "16",
+      "name": "Arada"
+    },
+    {
+      "code": "1603",
+      "departmentCode": "16",
+      "name": "Atima"
+    },
+    {
+      "code": "1604",
+      "departmentCode": "16",
+      "name": "Azacualpa"
+    },
+    {
+      "code": "1605",
+      "departmentCode": "16",
+      "name": "Ceguaca"
+    },
+    {
+      "code": "1606",
+      "departmentCode": "16",
+      "name": "San José de Colinas"
+    },
+    {
+      "code": "1607",
+      "departmentCode": "16",
+      "name": "Concepción del Norte"
+    },
+    {
+      "code": "1608",
+      "departmentCode": "16",
+      "name": "Concepción del Sur"
+    },
+    {
+      "code": "1609",
+      "departmentCode": "16",
+      "name": "Chinda"
+    },
+    {
+      "code": "1610",
+      "departmentCode": "16",
+      "name": "El Níspero"
+    },
+    {
+      "code": "1611",
+      "departmentCode": "16",
+      "name": "Gualala"
+    },
+    {
+      "code": "1612",
+      "departmentCode": "16",
+      "name": "Ilama"
+    },
+    {
+      "code": "1613",
+      "departmentCode": "16",
+      "name": "Macuelizo"
+    },
+    {
+      "code": "1614",
+      "departmentCode": "16",
+      "name": "Naranjito"
+    },
+    {
+      "code": "1615",
+      "departmentCode": "16",
+      "name": "Nuevo Celilac"
+    },
+    {
+      "code": "1616",
+      "departmentCode": "16",
+      "name": "Petoa"
+    },
+    {
+      "code": "1617",
+      "departmentCode": "16",
+      "name": "Protección"
+    },
+    {
+      "code": "1618",
+      "departmentCode": "16",
+      "name": "Quimistán"
+    },
+    {
+      "code": "1619",
+      "departmentCode": "16",
+      "name": "San Francisco de Ojuera"
+    },
+    {
+      "code": "1620",
+      "departmentCode": "16",
+      "name": "San Luis"
+    },
+    {
+      "code": "1621",
+      "departmentCode": "16",
+      "name": "San Marcos"
+    },
+    {
+      "code": "1622",
+      "departmentCode": "16",
+      "name": "San Nicolás"
+    },
+    {
+      "code": "1623",
+      "departmentCode": "16",
+      "name": "San Pedro Zacapa"
+    },
+    {
+      "code": "1624",
+      "departmentCode": "16",
+      "name": "Santa Rita"
+    },
+    {
+      "code": "1625",
+      "departmentCode": "16",
+      "name": "San Vicente Centenario"
+    },
+    {
+      "code": "1626",
+      "departmentCode": "16",
+      "name": "Trinidad"
+    },
+    {
+      "code": "1627",
+      "departmentCode": "16",
+      "name": "Las Vegas"
+    },
+    {
+      "code": "1628",
+      "departmentCode": "16",
+      "name": "Nueva Frontera"
+    },
+    {
+      "code": "1701",
+      "departmentCode": "17",
+      "name": "Nacaome"
+    },
+    {
+      "code": "1702",
+      "departmentCode": "17",
+      "name": "Alianza"
+    },
+    {
+      "code": "1703",
+      "departmentCode": "17",
+      "name": "Amapala"
+    },
+    {
+      "code": "1704",
+      "departmentCode": "17",
+      "name": "Aramecina"
+    },
+    {
+      "code": "1705",
+      "departmentCode": "17",
+      "name": "Caridad"
+    },
+    {
+      "code": "1706",
+      "departmentCode": "17",
+      "name": "Goascorán"
+    },
+    {
+      "code": "1707",
+      "departmentCode": "17",
+      "name": "Langue"
+    },
+    {
+      "code": "1708",
+      "departmentCode": "17",
+      "name": "San Francisco de Coray"
+    },
+    {
+      "code": "1709",
+      "departmentCode": "17",
+      "name": "San Lorenzo"
+    },
+    {
+      "code": "1801",
+      "departmentCode": "18",
+      "name": "Yoro"
+    },
+    {
+      "code": "1802",
+      "departmentCode": "18",
+      "name": "Arenal"
+    },
+    {
+      "code": "1803",
+      "departmentCode": "18",
+      "name": "El Negrito"
+    },
+    {
+      "code": "1804",
+      "departmentCode": "18",
+      "name": "El Progreso"
+    },
+    {
+      "code": "1805",
+      "departmentCode": "18",
+      "name": "Jocón"
+    },
+    {
+      "code": "1806",
+      "departmentCode": "18",
+      "name": "Morazán"
+    },
+    {
+      "code": "1807",
+      "departmentCode": "18",
+      "name": "Olanchito"
+    },
+    {
+      "code": "1808",
+      "departmentCode": "18",
+      "name": "Santa Rita"
+    },
+    {
+      "code": "1809",
+      "departmentCode": "18",
+      "name": "Sulaco"
+    },
+    {
+      "code": "1810",
+      "departmentCode": "18",
+      "name": "Victoria"
+    },
+    {
+      "code": "1811",
+      "departmentCode": "18",
+      "name": "Yorito"
+    }
+  ]
+}

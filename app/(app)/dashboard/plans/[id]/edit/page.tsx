@@ -61,6 +61,7 @@ async function EditPlanForm({ params }: { params: Params }) {
       action={updatePlan.bind(null, plan.id)}
       initialValues={initialValues}
       submitLabel="Guardar cambios"
+      isEditing
     />
   );
 }

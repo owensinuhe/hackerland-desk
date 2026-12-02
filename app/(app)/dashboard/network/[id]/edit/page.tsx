@@ -45,6 +45,8 @@ async function EditSiteForm({ params }: { params: Params }) {
   const initialValues = {
     name: site.name,
     municipalityCode: site.municipalityCode,
+    sector: site.sector ?? "",
+    neighborhood: site.neighborhood ?? "",
     description: site.description ?? "",
     coordinates: formatCoordinates(site.latitude, site.longitude),
   };

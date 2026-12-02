@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   HomeIcon,
   UsersIcon,
-  WifiIcon,
+  DocumentTextIcon,
   TicketIcon,
   SignalIcon,
   CpuChipIcon,
@@ -20,7 +20,7 @@ import {
 const navigation = [
   { name: "Inicio", href: "/dashboard", icon: HomeIcon },
   { name: "Clientes", href: "/dashboard/customers", icon: UsersIcon },
-  { name: "Servicios", href: "/dashboard/services", icon: WifiIcon },
+  { name: "Contratos", href: "/dashboard/contracts", icon: DocumentTextIcon },
   { name: "Tickets", href: "/dashboard/tickets", icon: TicketIcon },
   { name: "Red / Nodos", href: "/dashboard/network", icon: SignalIcon },
   { name: "Equipos", href: "/dashboard/equipment", icon: CpuChipIcon },
@@ -69,7 +69,7 @@ function NavList({ pathname, onLinkClick }: Props & { pathname?: string }) {
                     : "hover:bg-black/10 dark:hover:bg-white/10"
                 }`}
               >
-                <item.icon className="size-5 shrñink-0" aria-hidden="true" />
+                <item.icon className="size-5 shrink-0" aria-hidden="true" />
                 {item.name}
               </Link>
             </li>

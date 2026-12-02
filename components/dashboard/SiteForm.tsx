@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState } from "react";
 import Link from "next/link";
 import type { SiteFormState } from "@/app/(app)/dashboard/network/actions";
 import type { Locations } from "@/lib/locations";
+import LocationPicker from "@/components/dashboard/LocationPicker";
 import MunicipalitySelect from "@/components/dashboard/MunicipalitySelect";
 import {
   cancelClass,
@@ -27,8 +28,16 @@ export default function SiteForm({ action, initialValues, submitLabel, cancelHre
   const values = state.values ?? initialValues;
   const errors = state.fieldErrors ?? {};
 
+  // Sin reinicio automático: si el servidor devuelve un error, todos los campos
+  // (también los <select>) se quedan como los dejó el usuario
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    startTransition(() => formAction(data));
+  }
+
   return (
-    <form action={formAction} className="mt-6 flex max-w-3xl flex-col gap-8">
+    <form onSubmit={handleSubmit} className="mt-6 flex max-w-3xl flex-col gap-8">
       <fieldset className="grid gap-4 sm:grid-cols-2">
         <legend className="mb-4 text-lg font-semibold">Datos del nodo</legend>
 
@@ -48,6 +57,22 @@ export default function SiteForm({ action, initialValues, submitLabel, cancelHre
           errors={errors.municipalityCode}
         />
 
+        <div>
+          <label htmlFor="sector" className={labelClass}>Sector</label>
+          <input id="sector" name="sector" maxLength={100}
+            defaultValue={values.sector} aria-invalid={!!errors.sector}
+            className={inputClass} />
+          <FieldError messages={errors.sector} />
+        </div>
+
+        <div>
+          <label htmlFor="neighborhood" className={labelClass}>Colonia / barrio / aldea</label>
+          <input id="neighborhood" name="neighborhood" maxLength={150}
+            defaultValue={values.neighborhood} aria-invalid={!!errors.neighborhood}
+            className={inputClass} />
+          <FieldError messages={errors.neighborhood} />
+        </div>
+
         <div className="sm:col-span-2">
           <label htmlFor="description" className={labelClass}>Descripción</label>
           <textarea id="description" name="description" rows={3} maxLength={1000}
@@ -57,18 +82,7 @@ export default function SiteForm({ action, initialValues, submitLabel, cancelHre
           <FieldError messages={errors.description} />
         </div>
 
-        <div className="sm:col-span-2">
-          <label htmlFor="coordinates" className={labelClass}>Coordenadas</label>
-          <input id="coordinates" name="coordinates" maxLength={60}
-            placeholder="15.50417, -88.02500"
-            defaultValue={values.coordinates} aria-invalid={!!errors.coordinates}
-            aria-describedby="coordinates-help"
-            className={inputClass} />
-          <p id="coordinates-help" className="mt-1 text-xs opacity-70">
-            Opcional. En Google Maps, haz clic derecho sobre la torre y luego clic en los números para copiarlos.
-          </p>
-          <FieldError messages={errors.coordinates} />
-        </div>
+        <LocationPicker defaultValue={values.coordinates} errors={errors.coordinates} />
       </fieldset>
 
       {state.error && (

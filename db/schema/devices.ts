@@ -12,9 +12,10 @@ import {
 } from "drizzle-orm/pg-core";
 import { municipalities } from "./locations";
 import { equipmentModels, sites } from "./network";
-import { services } from "./services";
+import { contracts } from "./contracts";
 
-export const deviceStatus = pgEnum("device_status", ["in_stock", "installed", "damaged"]);
+// En bodega → Instalado (en un contrato o en un nodo) → de vuelta a bodega, o Retirado (fuera de uso)
+export const deviceStatus = pgEnum("device_status", ["in_stock", "installed", "retired"]);
 
 // Aparato físico (lan, tv o wan; el tipo lo da su modelo)
 export const devices = pgTable(
@@ -24,13 +25,12 @@ export const devices = pgTable(
     modelId: integer("model_id")
       .notNull()
       .references(() => equipmentModels.id, { onDelete: "restrict" }),
-    code: varchar("code", { length: 50 }).notNull().unique(),     // código interno de tu Excel
-    mac: macaddr("mac").notNull().unique(),                         // llave para enlazar con MikroTik
-    serialNumber: varchar("serial_number", { length: 100 }),        // opcional, el de la etiqueta
+    serialNumber: varchar("serial_number", { length: 100 }).notNull().unique(), // identifica al equipo
+    mac: macaddr("mac").unique(),                                   // la principal (opcional); para enlazar con MikroTik
     ip: inet("ip"),                                                 // IP de gestión / la que reporte MikroTik
     status: deviceStatus("status").default("in_stock").notNull(),
-    serviceId: integer("service_id").references(() => services.id, { onDelete: "set null" }), // lan/tv en casa del cliente
-    siteId: integer("site_id").references(() => sites.id, { onDelete: "set null" }),          // wan en un nodo
+    contractId: integer("contract_id").references(() => contracts.id, { onDelete: "set null" }), // lan/tv en casa del cliente
+    siteId: integer("site_id").references(() => sites.id, { onDelete: "set null" }),             // wan en un nodo
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at")
       .defaultNow()
@@ -38,39 +38,39 @@ export const devices = pgTable(
       .notNull(),
   },
   (table) => [
-    index("devices_service_id_idx").on(table.serviceId),
+    index("devices_contract_id_idx").on(table.contractId),
     index("devices_site_id_idx").on(table.siteId),
-    // Un equipo está en un cliente O en un nodo, nunca en los dos
+    // Un equipo está en un contrato O en un nodo, nunca en los dos
     check(
       "devices_location_check",
-      sql`NOT (${table.serviceId} IS NOT NULL AND ${table.siteId} IS NOT NULL)`,
+      sql`NOT (${table.contractId} IS NOT NULL AND ${table.siteId} IS NOT NULL)`,
     ),
-    // Si está "installed", tiene que estar en algún lado
+    // "installed" si y solo si está en algún lado (en bodega y retirado no tienen ubicación)
     check(
       "devices_installed_check",
-      sql`${table.status} <> 'installed' OR ${table.serviceId} IS NOT NULL OR ${table.siteId} IS NOT NULL`,
+      sql`(${table.status} = 'installed') = (${table.contractId} IS NOT NULL OR ${table.siteId} IS NOT NULL)`,
     ),
   ],
 );
 
 export const devicesRelations = relations(devices, ({ one }) => ({
   model: one(equipmentModels, { fields: [devices.modelId], references: [equipmentModels.id] }),
-  service: one(services, { fields: [devices.serviceId], references: [services.id] }),
+  contract: one(contracts, { fields: [devices.contractId], references: [contracts.id] }),
   site: one(sites, { fields: [devices.siteId], references: [sites.id] }),
 }));
 
 // ---------- Relaciones de tablas de network.ts ----------
 // Van aquí y no en network.ts para no crear un ciclo de imports:
-// network.ts → services.ts → plans.ts → network.ts (plans usa equipmentType al cargar).
-// devices.ts es el último eslabón: ya importa network y services sin ciclo.
+// network.ts → contracts.ts → plans.ts → network.ts (plans usa equipmentType al cargar).
+// devices.ts es el último eslabón: ya importa network y contracts sin ciclo.
 
-// Nodo → su municipio, los servicios que alimenta y sus equipos WAN
+// Nodo → su municipio, los contratos que alimenta y sus equipos WAN
 export const sitesRelations = relations(sites, ({ one, many }) => ({
   municipality: one(municipalities, {
     fields: [sites.municipalityCode],
     references: [municipalities.code],
   }),
-  services: many(services),
+  contracts: many(contracts),
   devices: many(devices),
 }));
 

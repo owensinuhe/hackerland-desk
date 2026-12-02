@@ -14,11 +14,11 @@ import { customers, addresses } from "./customers";
 import { plans } from "./plans";
 import { sites } from "./network";
 
-export const serviceStatus = pgEnum("service_status", ["active", "suspended", "cancelled"]);
+export const contractStatus = pgEnum("contract_status", ["active", "suspended", "cancelled"]);
 
-// Contrato / enlace: un cliente puede tener varios
-export const services = pgTable(
-  "services",
+// Contrato: un cliente puede tener varios. Cancelado es final (no se reactiva).
+export const contracts = pgTable(
+  "contracts",
   {
     id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
     customerId: integer("customer_id")
@@ -32,8 +32,8 @@ export const services = pgTable(
       .references(() => addresses.id, { onDelete: "restrict" }),
     siteId: integer("site_id").references(() => sites.id, { onDelete: "restrict" }), // de qué nodo se alimenta
     ip: inet("ip"),                                                                   // opcional hasta definir lo de MikroTik
-    status: serviceStatus("status").default("active").notNull(),
-    agreedPrice: numeric("agreed_price", { precision: 10, scale: 2 }).notNull(),     // precio pactado
+    status: contractStatus("status").default("active").notNull(),
+    price: numeric("price", { precision: 10, scale: 2 }).notNull(),                  // puede ser distinto al del plan
     installedAt: date("installed_at"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at")
@@ -42,18 +42,18 @@ export const services = pgTable(
       .notNull(),
   },
   (table) => [
-    index("services_customer_id_idx").on(table.customerId),
-    index("services_site_id_idx").on(table.siteId),
-    // Una IP no se puede repetir entre servicios vigentes; los cancelados la liberan
-    uniqueIndex("services_ip_unique")
+    index("contracts_customer_id_idx").on(table.customerId),
+    index("contracts_site_id_idx").on(table.siteId),
+    // Una IP no se puede repetir entre contratos vigentes; los cancelados la liberan
+    uniqueIndex("contracts_ip_unique")
       .on(table.ip)
       .where(sql`${table.status} <> 'cancelled'`),
   ],
 );
 
-export const servicesRelations = relations(services, ({ one }) => ({
-  customer: one(customers, { fields: [services.customerId], references: [customers.id] }),
-  plan: one(plans, { fields: [services.planId], references: [plans.id] }),
-  address: one(addresses, { fields: [services.addressId], references: [addresses.id] }),
-  site: one(sites, { fields: [services.siteId], references: [sites.id] }),
+export const contractsRelations = relations(contracts, ({ one }) => ({
+  customer: one(customers, { fields: [contracts.customerId], references: [customers.id] }),
+  plan: one(plans, { fields: [contracts.planId], references: [plans.id] }),
+  address: one(addresses, { fields: [contracts.addressId], references: [addresses.id] }),
+  site: one(sites, { fields: [contracts.siteId], references: [sites.id] }),
 }));

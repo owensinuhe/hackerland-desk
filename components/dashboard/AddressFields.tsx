@@ -1,4 +1,5 @@
 import type { Locations } from "@/lib/locations";
+import LocationPicker from "@/components/dashboard/LocationPicker";
 import MunicipalitySelect from "@/components/dashboard/MunicipalitySelect";
 import { FieldError, inputClass, labelClass } from "@/components/dashboard/FormControls";
 
@@ -6,8 +7,8 @@ import { FieldError, inputClass, labelClass } from "@/components/dashboard/FormC
 export type AddressField =
   | "departmentCode"
   | "municipalityCode"
-  | "neighborhood"
   | "sector"
+  | "neighborhood"
   | "reference"
   | "coordinates";
 
@@ -30,19 +31,19 @@ export default function AddressFields({ locations, values, errors }: Props) {
       />
 
       <div>
-        <label htmlFor="neighborhood" className={labelClass}>Colonia / barrio / aldea *</label>
-        <input id="neighborhood" name="neighborhood" required maxLength={150}
-          defaultValue={values.neighborhood} aria-invalid={!!errors.neighborhood}
-          className={inputClass} />
-        <FieldError messages={errors.neighborhood} />
-      </div>
-
-      <div>
         <label htmlFor="sector" className={labelClass}>Sector</label>
         <input id="sector" name="sector" maxLength={100}
           defaultValue={values.sector} aria-invalid={!!errors.sector}
           className={inputClass} />
         <FieldError messages={errors.sector} />
+      </div>
+
+      <div>
+        <label htmlFor="neighborhood" className={labelClass}>Colonia / barrio / aldea *</label>
+        <input id="neighborhood" name="neighborhood" required maxLength={150}
+          defaultValue={values.neighborhood} aria-invalid={!!errors.neighborhood}
+          className={inputClass} />
+        <FieldError messages={errors.neighborhood} />
       </div>
 
       <div className="sm:col-span-2">
@@ -54,18 +55,7 @@ export default function AddressFields({ locations, values, errors }: Props) {
         <FieldError messages={errors.reference} />
       </div>
 
-      <div className="sm:col-span-2">
-        <label htmlFor="coordinates" className={labelClass}>Coordenadas</label>
-        <input id="coordinates" name="coordinates" maxLength={60}
-          placeholder="15.50417, -88.02500"
-          defaultValue={values.coordinates} aria-invalid={!!errors.coordinates}
-          aria-describedby="coordinates-help"
-          className={inputClass} />
-        <p id="coordinates-help" className="mt-1 text-xs opacity-70">
-          Opcional. En Google Maps, haz clic derecho sobre la casa y luego clic en los números para copiarlos.
-        </p>
-        <FieldError messages={errors.coordinates} />
-      </div>
+      <LocationPicker defaultValue={values.coordinates} errors={errors.coordinates} />
     </>
   );
 }

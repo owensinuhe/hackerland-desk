@@ -1,26 +1,33 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq, isNotNull } from "drizzle-orm";
+import { refresh } from "next/cache";
 import { redirect, RedirectType } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/db";
+import { contracts } from "@/db/schema/contracts";
 import { devices } from "@/db/schema/devices";
 import { sites } from "@/db/schema/network";
-import { services } from "@/db/schema/services";
 import { tickets } from "@/db/schema/tickets";
 import { coordinatesField } from "@/lib/coordinates";
 import { type FormState, isUniqueViolation, optionalText, readFields } from "@/lib/form-utils";
 import { requireSession } from "@/lib/session";
 
+// =================== Nodo (página propia) ===================
+
 const SiteSchema = z.object({
   name: z.string().trim().min(1, "Escribe el nombre del nodo.").max(100, "Máximo 100 caracteres."),
   municipalityCode: z.string().regex(/^\d{4}$/, "Elige un municipio."),
+  sector: optionalText(100),
+  neighborhood: optionalText(150),
   description: optionalText(1000),
   coordinates: coordinatesField, // → { latitude, longitude }
 });
 
 // departmentCode solo filtra municipios: no se guarda, pero se devuelve si hay error
-const FIELDS = ["name", "departmentCode", "municipalityCode", "description", "coordinates"] as const;
+const FIELDS = [
+  "name", "departmentCode", "municipalityCode", "sector", "neighborhood", "description", "coordinates",
+] as const;
 type Field = (typeof FIELDS)[number];
 
 export type SiteFormState = FormState<Field>;
@@ -94,19 +101,79 @@ export async function updateSite(
   redirect(`/dashboard/network/${id}`, RedirectType.replace);
 }
 
-// Solo si no tiene servicios, equipos ni tickets
+// Solo si no tiene contratos, equipos ni tickets
 export async function deleteSite(id: number): Promise<{ error?: string }> {
   await requireSession();
 
-  const [service, device, ticket] = await Promise.all([
-    db.query.services.findFirst({ where: eq(services.siteId, id), columns: { id: true } }),
+  const [contract, device, ticket] = await Promise.all([
+    db.query.contracts.findFirst({ where: eq(contracts.siteId, id), columns: { id: true } }),
     db.query.devices.findFirst({ where: eq(devices.siteId, id), columns: { id: true } }),
     db.query.tickets.findFirst({ where: eq(tickets.siteId, id), columns: { id: true } }),
   ]);
-  if (service) return { error: "No se puede eliminar: hay servicios registrados en este nodo (aunque estén cancelados)." };
-  if (device) return { error: "No se puede eliminar: el nodo tiene equipos. Retíralos primero desde Equipos." };
+  if (contract) return { error: "No se puede eliminar: hay contratos registrados en este nodo (aunque estén cancelados)." };
+  if (device) return { error: "No se puede eliminar: el nodo tiene equipos. Retíralos primero desde la ficha del nodo." };
   if (ticket) return { error: "No se puede eliminar: el nodo tiene tickets registrados." };
 
   await db.delete(sites).where(eq(sites.id, id));
   redirect("/dashboard/network", RedirectType.replace);
+}
+
+// =================== Equipos WAN del nodo (modal) ===================
+
+const AssignSchema = z.object({
+  deviceId: z.string().regex(/^\d{1,9}$/, "Elige un equipo.").transform(Number),
+});
+
+type AssignState = FormState<"deviceId">;
+
+// Instala un WAN que está en bodega en este nodo
+export async function assignSiteDevice(
+  siteId: number,
+  _prev: AssignState,
+  formData: FormData,
+): Promise<AssignState> {
+  await requireSession();
+
+  const values = readFields(formData, ["deviceId"] as const);
+  const parsed = AssignSchema.safeParse(values);
+  if (!parsed.success) {
+    return {
+      error: "Revisa los campos marcados.",
+      fieldErrors: z.flattenError(parsed.error).fieldErrors,
+      values,
+    };
+  }
+
+  const site = await db.query.sites.findFirst({ where: eq(sites.id, siteId), columns: { id: true } });
+  if (!site) return { error: "Este nodo ya no existe.", values };
+
+  const device = await db.query.devices.findFirst({
+    where: eq(devices.id, parsed.data.deviceId),
+    columns: { status: true },
+    with: { model: { columns: { type: true } } },
+  });
+  if (!device || device.status !== "in_stock" || device.model.type !== "wan") {
+    return { fieldErrors: { deviceId: ["Ese equipo ya no está disponible en bodega."] }, values };
+  }
+
+  await db
+    .update(devices)
+    .set({ status: "installed", siteId, contractId: null })
+    .where(and(eq(devices.id, parsed.data.deviceId), eq(devices.status, "in_stock")));
+
+  refresh();
+  return { ok: true };
+}
+
+// Quita un equipo del nodo → vuelve a bodega
+export async function removeSiteDevice(deviceId: number): Promise<{ error?: string }> {
+  await requireSession();
+
+  await db
+    .update(devices)
+    .set({ status: "in_stock", siteId: null })
+    .where(and(eq(devices.id, deviceId), isNotNull(devices.siteId)));
+
+  refresh();
+  return {};
 }

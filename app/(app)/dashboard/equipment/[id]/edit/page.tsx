@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { asc } from "drizzle-orm";
 import { db } from "@/db";
-import { equipmentModels, sites } from "@/db/schema/network";
+import { equipmentModels } from "@/db/schema/network";
+import { customerName, deviceStatusLabels, deviceStatusTones } from "@/lib/format";
 import { requireSession } from "@/lib/session";
+import Badge from "@/components/dashboard/Badge";
 import DeviceForm from "@/components/dashboard/DeviceForm";
 import { updateDevice } from "../../actions";
 
@@ -36,10 +38,10 @@ async function EditDeviceForm({ params }: { params: Params }) {
   const { id } = await params;
   if (!/^\d{1,9}$/.test(id)) notFound();
 
-  const [device, models, siteList] = await Promise.all([
+  const [device, models] = await Promise.all([
     db.query.devices.findFirst({
       where: (devices, { eq }) => eq(devices.id, Number(id)),
-      with: { service: { with: { customer: true } } },
+      with: { model: true, site: true, contract: { with: { customer: true } } },
     }),
     db
       .select({
@@ -50,35 +52,49 @@ async function EditDeviceForm({ params }: { params: Params }) {
       })
       .from(equipmentModels)
       .orderBy(asc(equipmentModels.brand), asc(equipmentModels.model)),
-    db.select({ id: sites.id, name: sites.name }).from(sites).orderBy(asc(sites.name)),
   ]);
   if (!device) notFound();
 
+  // Instalado: solo modelos del mismo tipo (LAN/TV van en contratos, WAN en nodos)
+  const modelOptions =
+    device.status === "installed" ? models.filter((m) => m.type === device.model.type) : models;
+
   const initialValues = {
     modelId: String(device.modelId),
-    code: device.code,
-    mac: device.mac,
-    serialNumber: device.serialNumber ?? "",
+    serialNumber: device.serialNumber,
+    mac: device.mac ?? "",
     ip: device.ip ?? "",
-    status: device.status,
-    siteId: device.siteId ? String(device.siteId) : "",
   };
 
-  const installedService = device.service
-    ? {
-        id: device.service.id,
-        customerName: `${device.service.customer.firstName} ${device.service.customer.lastName}`,
-      }
-    : null;
-
   return (
-    <DeviceForm
-      action={updateDevice.bind(null, device.id)}
-      initialValues={initialValues}
-      submitLabel="Guardar cambios"
-      models={models}
-      sites={siteList}
-      installedService={installedService}
-    />
+    <>
+      <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+        <Badge tone={deviceStatusTones[device.status]}>{deviceStatusLabels[device.status]}</Badge>
+        {device.site && (
+          <span className="opacity-70">
+            en el nodo{" "}
+            <Link href={`/dashboard/network/${device.site.id}`} className="hover:underline">
+              {device.site.name}
+            </Link>
+          </span>
+        )}
+        {device.contract && (
+          <span className="opacity-70">
+            en el{" "}
+            <Link href={`/dashboard/contracts/${device.contract.id}`} className="hover:underline">
+              contrato N.º {device.contract.id}
+            </Link>{" "}
+            de {customerName(device.contract.customer)}
+          </span>
+        )}
+      </p>
+
+      <DeviceForm
+        action={updateDevice.bind(null, device.id)}
+        initialValues={initialValues}
+        submitLabel="Guardar cambios"
+        models={modelOptions}
+      />
+    </>
   );
 }

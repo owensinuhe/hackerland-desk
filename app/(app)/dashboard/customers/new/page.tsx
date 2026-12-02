@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { phoneCountries } from "@/lib/format";
 import { getLocations } from "@/lib/locations";
 import { requireSession } from "@/lib/session";
 import CustomerForm from "@/components/dashboard/CustomerForm";
@@ -33,9 +34,10 @@ async function NewCustomerForm() {
   return (
     <CustomerForm
       action={createCustomer}
-      initialValues={{}}
+      initialValues={{ customerType: "individual", idType: "dni", phoneCountry: "HN", phone2Country: "HN" }}
       submitLabel="Guardar cliente"
       cancelHref="/dashboard/customers"
+      countries={phoneCountries()}
       locations={locations}
     />
   );

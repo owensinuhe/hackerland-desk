@@ -21,6 +21,8 @@ export const sites = pgTable("sites", {
   municipalityCode: char("municipality_code", { length: 4 })
     .notNull()
     .references(() => municipalities.code),
+  sector: varchar("sector", { length: 100 }),                    // opcional
+  neighborhood: varchar("neighborhood", { length: 150 }),        // colonia / barrio / aldea (opcional)
   description: text("description"),                              // cómo llegar, notas
   latitude: doublePrecision("latitude"),
   longitude: doublePrecision("longitude"),

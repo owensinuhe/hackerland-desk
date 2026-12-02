@@ -11,7 +11,6 @@ export const metadata: Metadata = {
 const defaultValues = {
   lanQuantity: "1",
   tvQuantity: "0",
-  active: "on",
 };
 
 export default function NewPlanPage() {

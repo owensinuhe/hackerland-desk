@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { asc } from "drizzle-orm";
 import { db } from "@/db";
-import { equipmentModels, sites } from "@/db/schema/network";
+import { equipmentModels } from "@/db/schema/network";
 import { requireSession } from "@/lib/session";
 import DeviceForm from "@/components/dashboard/DeviceForm";
 import { createDevice } from "../actions";
@@ -19,6 +19,9 @@ export default function NewDevicePage() {
         ← Equipos
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">Nuevo equipo</h1>
+      <p className="mt-1 text-sm opacity-70">
+        Queda en bodega. Los LAN y TV se instalan desde el contrato; los WAN, desde la ficha del nodo.
+      </p>
 
       <Suspense fallback={<p className="mt-6 text-sm opacity-70">Cargando formulario…</p>}>
         <NewDeviceForm />
@@ -30,18 +33,15 @@ export default function NewDevicePage() {
 async function NewDeviceForm() {
   await requireSession();
 
-  const [models, siteList] = await Promise.all([
-    db
-      .select({
-        id: equipmentModels.id,
-        type: equipmentModels.type,
-        brand: equipmentModels.brand,
-        model: equipmentModels.model,
-      })
-      .from(equipmentModels)
-      .orderBy(asc(equipmentModels.brand), asc(equipmentModels.model)),
-    db.select({ id: sites.id, name: sites.name }).from(sites).orderBy(asc(sites.name)),
-  ]);
+  const models = await db
+    .select({
+      id: equipmentModels.id,
+      type: equipmentModels.type,
+      brand: equipmentModels.brand,
+      model: equipmentModels.model,
+    })
+    .from(equipmentModels)
+    .orderBy(asc(equipmentModels.brand), asc(equipmentModels.model));
 
   if (models.length === 0) {
     return (
@@ -58,10 +58,9 @@ async function NewDeviceForm() {
   return (
     <DeviceForm
       action={createDevice}
-      initialValues={{ status: "in_stock" }}
+      initialValues={{}}
       submitLabel="Guardar equipo"
       models={models}
-      sites={siteList}
     />
   );
 }

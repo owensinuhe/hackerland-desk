@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import type { EquipmentModelFormState } from "@/app/(app)/dashboard/equipment/actions";
 import FormDialog from "@/components/dashboard/FormDialog";
 import {
@@ -58,8 +58,16 @@ function ModelForm({ action, initialValues, onClose }: FormProps) {
   const values = state.values ?? initialValues;
   const errors = state.fieldErrors ?? {};
 
+  // Sin reinicio automático: si el servidor devuelve un error, todos los campos
+  // (también los <select>) se quedan como los dejó el usuario
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    startTransition(() => formAction(data));
+  }
+
   return (
-    <form action={formAction} className="flex flex-col gap-6">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor="type" className={labelClass}>Tipo *</label>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import type { AddressFormState } from "@/app/(app)/dashboard/customers/actions";
 import type { Locations } from "@/lib/locations";
 import AddressFields from "@/components/dashboard/AddressFields";
@@ -57,8 +57,16 @@ function AddressForm({ action, initialValues, locations, onClose }: FormProps) {
   const values = state.values ?? initialValues;
   const errors = state.fieldErrors ?? {};
 
+  // Sin reinicio automático: si el servidor devuelve un error, todos los campos
+  // (también los <select>) se quedan como los dejó el usuario
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    startTransition(() => formAction(data));
+  }
+
   return (
-    <form action={formAction} className="flex flex-col gap-6">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <AddressFields locations={locations} values={values} errors={errors} />
       </div>

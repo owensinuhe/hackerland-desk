@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { db } from "@/db";
+import { phoneCountries, splitPhone } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import CustomerForm from "@/components/dashboard/CustomerForm";
 import { updateCustomer } from "../../actions";
@@ -40,13 +41,20 @@ async function EditCustomerForm({ params }: { params: Params }) {
   });
   if (!customer) notFound();
 
-  // Todo como texto, igual que lo envía el formulario (null → "")
+  // Todo como texto, igual que lo envía el formulario (null → "").
+  // Teléfonos: "+50499998888" → país "HN" + número "99998888"
+  const phone = splitPhone(customer.phone);
+  const phone2 = splitPhone(customer.phone2);
   const initialValues = {
+    customerType: customer.customerType,
     firstName: customer.firstName,
-    lastName: customer.lastName,
-    dni: customer.dni ?? "",
-    phone: customer.phone,
-    phone2: customer.phone2 ?? "",
+    lastName: customer.lastName ?? "",
+    idType: customer.idType,
+    idNumber: customer.idNumber,
+    phoneCountry: phone.country,
+    phone: phone.number,
+    phone2Country: phone2.country,
+    phone2: phone2.number,
     email: customer.email ?? "",
   };
 
@@ -56,6 +64,7 @@ async function EditCustomerForm({ params }: { params: Params }) {
       initialValues={initialValues}
       submitLabel="Guardar cambios"
       cancelHref={`/dashboard/customers/${customer.id}`}
+      countries={phoneCountries()}
     />
   );
 }

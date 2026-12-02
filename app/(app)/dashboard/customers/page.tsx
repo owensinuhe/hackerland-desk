@@ -1,28 +1,35 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { and, count, or, sql, type SQL } from "drizzle-orm";
-import { EyeIcon, PencilSquareIcon, PlusIcon } from "@heroicons/react/24/outline";
+import { count } from "drizzle-orm";
+import {
+  ArrowDownTrayIcon,
+  EyeIcon,
+  PencilSquareIcon,
+  PlusIcon,
+} from "@heroicons/react/24/outline";
 import { db } from "@/db";
 import { customers } from "@/db/schema/customers";
+import { customerName, formatPhone, idTypeLabels } from "@/lib/format";
 import {
-  escapeLike,
+  customerFilters,
+  exportHref,
   linkParams,
-  onlyDigits,
   PAGE_SIZE,
   pageNumber,
   type SearchParams,
-  searchTerm,
 } from "@/lib/search";
 import { requireSession } from "@/lib/session";
+import DeleteButton from "@/components/dashboard/DeleteButton";
 import Pagination from "@/components/dashboard/Pagination";
 import SearchBox, { SearchBoxFallback } from "@/components/dashboard/SearchBox";
+import { deleteCustomer } from "./actions";
 
 export const metadata: Metadata = {
   title: "Clientes",
 };
 
-const SEARCH_PLACEHOLDER = "Buscar por nombre, DNI o teléfono";
+const SEARCH_PLACEHOLDER = "Buscar por nombre, identificación o teléfono";
 
 export default function CustomersPage({ searchParams }: { searchParams: SearchParams }) {
   return (
@@ -55,8 +62,7 @@ async function CustomerList({ searchParams }: { searchParams: SearchParams }) {
   await requireSession();
 
   const params = await searchParams;
-  const q = searchTerm(params.q);
-  const where = searchFilter(q);
+  const { filters, where } = customerFilters(params);
 
   // Total (para la paginación) y luego la página pedida
   const [{ total }] = await db.select({ total: count() }).from(customers).where(where);
@@ -69,11 +75,11 @@ async function CustomerList({ searchParams }: { searchParams: SearchParams }) {
     limit: PAGE_SIZE,
     offset: (page - 1) * PAGE_SIZE,
     with: {
-      // Solo la primera dirección, para la columna "Ubicación"
+      // Solo la primera dirección, para las columnas de ubicación
       addresses: {
         limit: 1,
         orderBy: (addresses, { asc }) => [asc(addresses.id)],
-        with: { municipality: true },
+        with: { municipality: { with: { department: true } } },
       },
     },
   });
@@ -81,22 +87,32 @@ async function CustomerList({ searchParams }: { searchParams: SearchParams }) {
   if (rows.length === 0) {
     return (
       <p className="mt-6 text-sm opacity-70">
-        {q ? `No se encontraron clientes para “${q}”.` : "Todavía no hay clientes registrados."}
+        {filters.q ? `No se encontraron clientes para “${filters.q}”.` : "Todavía no hay clientes registrados."}
       </p>
     );
   }
 
   return (
     <>
-      <div className="mt-6 overflow-x-auto rounded-lg border border-black/10 dark:border-white/10">
+      <div className="mt-6 flex justify-end">
+        <a href={exportHref("customers", filters)} className={exportLinkClass}>
+          <ArrowDownTrayIcon className="size-5" aria-hidden="true" />
+          Descargar Excel
+        </a>
+      </div>
+
+      <div className="mt-3 overflow-x-auto rounded-lg border border-black/10 dark:border-white/10">
         <table className="min-w-full text-left text-sm">
           <thead className="bg-nav">
             <tr>
               <th scope="col" className="px-4 py-3 font-semibold">N.º</th>
               <th scope="col" className="px-4 py-3 font-semibold">Nombre</th>
-              <th scope="col" className="px-4 py-3 font-semibold">DNI</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Identificación</th>
               <th scope="col" className="px-4 py-3 font-semibold">Teléfono</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Ubicación</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Departamento</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Municipio</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Sector</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Colonia</th>
               <th scope="col" className="px-4 py-3 font-semibold">
                 <span className="sr-only">Acciones</span>
               </th>
@@ -105,30 +121,50 @@ async function CustomerList({ searchParams }: { searchParams: SearchParams }) {
           <tbody className="divide-y divide-black/10 dark:divide-white/10">
             {rows.map((customer) => {
               const address = customer.addresses[0];
+              const name = customerName(customer);
               const detailHref = `/dashboard/customers/${customer.id}`;
               return (
                 <tr key={customer.id}>
                   <td className="px-4 py-3 opacity-70">{customer.id}</td>
                   <td className="px-4 py-3 font-medium">
                     <Link href={detailHref} className="hover:underline">
-                      {customer.firstName} {customer.lastName}
+                      {name}
                     </Link>
+                    {customer.customerType === "company" && (
+                      <span className="ml-1 font-normal opacity-60">· Empresa</span>
+                    )}
                   </td>
-                  <td className="px-4 py-3">{customer.dni ?? "—"}</td>
-                  <td className="px-4 py-3">{customer.phone}</td>
-                  <td className="px-4 py-3">
-                    {address ? `${address.neighborhood}, ${address.municipality.name}` : "—"}
+                  <td className="whitespace-nowrap px-4 py-3">
+                    <span className="opacity-60">{idTypeLabels[customer.idType]}</span> {customer.idNumber}
                   </td>
+                  <td className="whitespace-nowrap px-4 py-3">{formatPhone(customer.phone)}</td>
+                  <td className="px-4 py-3">{address?.municipality.department.name ?? "—"}</td>
+                  <td className="px-4 py-3">{address?.municipality.name ?? "—"}</td>
+                  <td className="px-4 py-3">{address?.sector ?? "—"}</td>
+                  <td className="px-4 py-3">{address?.neighborhood ?? "—"}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-1">
                       <Link href={detailHref} className={iconLinkClass} title="Ver ficha">
                         <EyeIcon className="size-5" aria-hidden="true" />
-                        <span className="sr-only">Ver ficha de {customer.firstName}</span>
+                        <span className="sr-only">Ver ficha de {name}</span>
                       </Link>
                       <Link href={`${detailHref}/edit`} className={iconLinkClass} title="Editar">
                         <PencilSquareIcon className="size-5" aria-hidden="true" />
-                        <span className="sr-only">Editar a {customer.firstName}</span>
+                        <span className="sr-only">Editar a {name}</span>
                       </Link>
+                      <DeleteButton
+                        iconOnly
+                        label="Eliminar cliente"
+                        action={deleteCustomer.bind(null, customer.id)}
+                        title="Eliminar cliente"
+                        description={
+                          <p>
+                            Se eliminará a <strong>{name}</strong> junto con sus direcciones. Esta
+                            acción no se puede deshacer. Solo se puede eliminar un cliente que nunca
+                            tuvo contratos.
+                          </p>
+                        }
+                      />
                     </div>
                   </td>
                 </tr>
@@ -144,34 +180,12 @@ async function CustomerList({ searchParams }: { searchParams: SearchParams }) {
         total={total}
         pageSize={PAGE_SIZE}
         basePath="/dashboard/customers"
-        params={linkParams({ q })}
+        params={linkParams(filters)}
       />
     </>
   );
 }
 
 const iconLinkClass = "rounded-md p-1.5 opacity-70 hover:bg-black/10 hover:opacity-100 dark:hover:bg-white/10";
-
-// Búsqueda:
-//  · Nombre: cada palabra debe aparecer en "nombres apellidos", sin importar tildes ni mayúsculas.
-//  · DNI y teléfonos: con 4 dígitos o más, se comparan solo los números (sin guiones ni espacios).
-function searchFilter(term: string): SQL | undefined {
-  if (!term) return undefined;
-
-  const fullName = sql`unaccent(${customers.firstName} || ' ' || ${customers.lastName})`;
-  const words = term.split(/\s+/).slice(0, 5);
-  const byName = and(
-    ...words.map((word) => sql`${fullName} ILIKE unaccent(${`%${escapeLike(word)}%`})`),
-  );
-
-  const digits = term.replace(/\D/g, "");
-  if (digits.length < 4) return byName;
-
-  const pattern = `%${digits}%`;
-  return or(
-    byName,
-    sql`${onlyDigits(customers.dni)} LIKE ${pattern}`,
-    sql`${onlyDigits(customers.phone)} LIKE ${pattern}`,
-    sql`${onlyDigits(customers.phone2)} LIKE ${pattern}`,
-  );
-}
+const exportLinkClass =
+  "inline-flex items-center gap-1.5 rounded-md border border-black/10 px-3 py-2 text-sm font-medium hover:bg-black/10 dark:border-white/10 dark:hover:bg-white/10";

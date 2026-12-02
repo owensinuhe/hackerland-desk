@@ -1,13 +1,14 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { refresh } from "next/cache";
 import { redirect, RedirectType } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/db";
 import { devices } from "@/db/schema/devices";
 import { equipmentModels } from "@/db/schema/network";
-import { type FormState, isUniqueViolation, optionalText, readFields } from "@/lib/form-utils";
+import { tickets } from "@/db/schema/tickets";
+import { type FormState, isUniqueViolation, readFields } from "@/lib/form-utils";
 import { requireSession } from "@/lib/session";
 
 // =================== Modelos (modal) ===================
@@ -115,75 +116,44 @@ export async function deleteModel(id: number): Promise<{ error?: string }> {
 }
 
 // =================== Aparatos (página propia) ===================
+// El formulario no tiene estado: todo equipo nace en bodega. El estado cambia desde
+// otros flujos: asignar a un contrato o a un nodo (Instalado), quitarlo de ahí o cancelar
+// el contrato (En bodega), y el botón Retirar (Retirado).
 
 const DeviceSchema = z.object({
   modelId: z.string().regex(/^\d{1,9}$/, "Elige un modelo.").transform(Number),
-  code: z.string().trim().min(1, "Escribe el código.").max(50, "Máximo 50 caracteres."),
-  // Acepta AA:BB:CC:DD:EE:FF, AA-BB-…, AABB.CCDD.EEFF o AABBCCDDEEFF → guarda "aa:bb:cc:dd:ee:ff"
+  serialNumber: z.string().trim().min(1, "Escribe el número de serie.").max(100, "Máximo 100 caracteres."),
+  // Opcional. Acepta AA:BB:CC:DD:EE:FF, AA-BB-…, AABB.CCDD.EEFF o AABBCCDDEEFF → guarda "aa:bb:cc:dd:ee:ff"
   mac: z
     .string()
     .trim()
     .transform((value, ctx) => {
+      if (value === "") return null;
       const hex = value.replace(/[\s:.-]/g, "");
       if (!/^[0-9a-fA-F]{12}$/.test(hex)) {
-        ctx.addIssue({
-          code: "custom",
-          message: value ? "MAC no válida. Ej.: AA:BB:CC:DD:EE:FF" : "Escribe la MAC.",
-        });
+        ctx.addIssue({ code: "custom", message: "MAC no válida. Ej.: AA:BB:CC:DD:EE:FF" });
         return z.NEVER;
       }
       return hex.toLowerCase().replace(/(..)(?!$)/g, "$1:");
     }),
-  serialNumber: optionalText(100),
   ip: z
     .string()
     .trim()
     .refine((value) => value === "" || z.ipv4().safeParse(value).success, "IP no válida. Ej.: 192.168.1.10")
     .transform((value) => value || null),
-  status: z.enum(["in_stock", "installed", "damaged"], { error: "Elige un estado." }),
-  siteId: z
-    .string()
-    .regex(/^(\d{1,9})?$/, "Elige un nodo.")
-    .transform((value) => (value ? Number(value) : null)),
 });
 
-const DEVICE_FIELDS = ["modelId", "code", "mac", "serialNumber", "ip", "status", "siteId"] as const;
+const DEVICE_FIELDS = ["modelId", "serialNumber", "mac", "ip"] as const;
 type DeviceField = (typeof DEVICE_FIELDS)[number];
 export type DeviceFormState = FormState<DeviceField>;
 
-type DeviceData = z.output<typeof DeviceSchema>;
 type FieldErrors = Partial<Record<DeviceField, string[]>>;
 
-// Dónde queda el aparato según su tipo y estado:
-//  · WAN instalado    → en un nodo (siteId obligatorio)
-//  · LAN/TV instalado → en un servicio; se asigna desde Servicios, aquí solo se conserva
-//  · En bodega/dañado → en ningún lado
-async function resolvePlacement(
-  data: DeviceData,
-  currentServiceId: number | null,
-): Promise<{ serviceId: number | null; siteId: number | null } | { fieldErrors: FieldErrors }> {
-  const model = await db.query.equipmentModels.findFirst({
-    where: eq(equipmentModels.id, data.modelId),
-    columns: { type: true },
-  });
-  if (!model) return { fieldErrors: { modelId: ["Elige un modelo."] } };
-
-  if (data.status !== "installed") return { serviceId: null, siteId: null };
-
-  if (model.type === "wan") {
-    if (!data.siteId) return { fieldErrors: { siteId: ["Elige el nodo donde está instalado."] } };
-    return { serviceId: null, siteId: data.siteId };
-  }
-
-  if (!currentServiceId) {
-    return { fieldErrors: { status: ["Los equipos LAN y TV se instalan desde el servicio del cliente."] } };
-  }
-  return { serviceId: currentServiceId, siteId: null };
-}
-
-// Código o MAC repetidos → error debajo del campo
+// Serie o MAC repetidas → error debajo del campo
 function duplicateErrors(err: unknown): FieldErrors | null {
-  if (isUniqueViolation(err, "devices_code_unique")) return { code: ["Ya existe un equipo con ese código."] };
+  if (isUniqueViolation(err, "devices_serial_number_unique")) {
+    return { serialNumber: ["Ya existe un equipo con ese número de serie."] };
+  }
   if (isUniqueViolation(err, "devices_mac_unique")) return { mac: ["Ya existe un equipo con esa MAC."] };
   return null;
 }
@@ -204,14 +174,14 @@ export async function createDevice(
     };
   }
 
-  const placement = await resolvePlacement(parsed.data, null);
-  if ("fieldErrors" in placement) {
-    return { error: "Revisa los campos marcados.", fieldErrors: placement.fieldErrors, values };
-  }
+  const model = await db.query.equipmentModels.findFirst({
+    where: eq(equipmentModels.id, parsed.data.modelId),
+    columns: { id: true },
+  });
+  if (!model) return { fieldErrors: { modelId: ["Elige un modelo."] }, values };
 
-  const { modelId, code, mac, serialNumber, ip, status } = parsed.data;
   try {
-    await db.insert(devices).values({ modelId, code, mac, serialNumber, ip, status, ...placement });
+    await db.insert(devices).values({ ...parsed.data, status: "in_stock" });
   } catch (err) {
     const fieldErrors = duplicateErrors(err);
     if (fieldErrors) return { fieldErrors, values };
@@ -221,7 +191,7 @@ export async function createDevice(
   redirect("/dashboard/equipment", RedirectType.replace);
 }
 
-// id llega con .bind(null, id) desde la página de editar
+// Corregir datos mal ingresados. id llega con .bind(null, id) desde la página de editar
 export async function updateDevice(
   id: number,
   _prev: DeviceFormState,
@@ -239,23 +209,30 @@ export async function updateDevice(
     };
   }
 
-  const current = await db.query.devices.findFirst({
-    where: eq(devices.id, id),
-    columns: { serviceId: true },
-  });
+  const [current, model] = await Promise.all([
+    db.query.devices.findFirst({
+      where: eq(devices.id, id),
+      columns: { status: true },
+      with: { model: { columns: { type: true } } },
+    }),
+    db.query.equipmentModels.findFirst({
+      where: eq(equipmentModels.id, parsed.data.modelId),
+      columns: { type: true },
+    }),
+  ]);
   if (!current) return { error: "Este equipo ya no existe.", values };
+  if (!model) return { fieldErrors: { modelId: ["Elige un modelo."] }, values };
 
-  const placement = await resolvePlacement(parsed.data, current.serviceId);
-  if ("fieldErrors" in placement) {
-    return { error: "Revisa los campos marcados.", fieldErrors: placement.fieldErrors, values };
+  // Instalado: el tipo decide dónde puede estar (LAN/TV en contratos, WAN en nodos)
+  if (current.status === "installed" && model.type !== current.model.type) {
+    return {
+      fieldErrors: { modelId: ["Está instalado: solo se puede cambiar por un modelo del mismo tipo."] },
+      values,
+    };
   }
 
-  const { modelId, code, mac, serialNumber, ip, status } = parsed.data;
   try {
-    await db
-      .update(devices)
-      .set({ modelId, code, mac, serialNumber, ip, status, ...placement })
-      .where(eq(devices.id, id));
+    await db.update(devices).set(parsed.data).where(eq(devices.id, id));
   } catch (err) {
     const fieldErrors = duplicateErrors(err);
     if (fieldErrors) return { fieldErrors, values };
@@ -263,4 +240,38 @@ export async function updateDevice(
   }
 
   redirect("/dashboard/equipment", RedirectType.replace);
+}
+
+// Botón Retirar: sale de uso pero sigue en el inventario. Solo si está en bodega.
+export async function retireDevice(id: number): Promise<{ error?: string }> {
+  await requireSession();
+
+  const updated = await db
+    .update(devices)
+    .set({ status: "retired" })
+    .where(and(eq(devices.id, id), eq(devices.status, "in_stock")))
+    .returning({ id: devices.id });
+  if (updated.length === 0) {
+    return { error: "Solo se puede retirar un equipo que está en bodega. Quítalo primero de su contrato o nodo." };
+  }
+
+  refresh();
+  return {};
+}
+
+// Botón Eliminar: para equipos creados por error. Solo en bodega y sin tickets.
+export async function deleteDevice(id: number): Promise<{ error?: string }> {
+  await requireSession();
+
+  const [device, ticket] = await Promise.all([
+    db.query.devices.findFirst({ where: eq(devices.id, id), columns: { status: true } }),
+    db.query.tickets.findFirst({ where: eq(tickets.deviceId, id), columns: { id: true } }),
+  ]);
+  if (!device) return {};
+  if (device.status !== "in_stock") return { error: "Solo se puede eliminar un equipo que está en bodega." };
+  if (ticket) return { error: "No se puede eliminar: el equipo aparece en tickets. Puedes retirarlo." };
+
+  await db.delete(devices).where(and(eq(devices.id, id), eq(devices.status, "in_stock")));
+  refresh();
+  return {};
 }

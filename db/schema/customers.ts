@@ -1,6 +1,7 @@
 import { relations } from "drizzle-orm";
 import {
   pgTable,
+  pgEnum,
   integer,
   varchar,
   text,
@@ -8,24 +9,35 @@ import {
   doublePrecision,
   timestamp,
   index,
+  unique,
 } from "drizzle-orm/pg-core";
 import { municipalities } from "./locations";
 
+export const customerType = pgEnum("customer_type", ["individual", "company"]);
+export const idType = pgEnum("id_type", ["dni", "passport", "rtn"]);
+
 // Clientes del ISP (no inician sesión; eso es la tabla "user")
-export const customers = pgTable("customers", {
-  id: integer("id").primaryKey().generatedAlwaysAsIdentity(), // 1, 2, 3…
-  firstName: varchar("first_name", { length: 100 }).notNull(),
-  lastName: varchar("last_name", { length: 100 }).notNull(),
-  dni: varchar("dni", { length: 20 }).unique(),               // opcional: "0501-1990-12345"
-  phone: varchar("phone", { length: 20 }).notNull(),
-  phone2: varchar("phone2", { length: 20 }),
-  email: varchar("email", { length: 255 }),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date())
-    .notNull(),
-});
+export const customers = pgTable(
+  "customers",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(), // 1, 2, 3…
+    customerType: customerType("customer_type").default("individual").notNull(),
+    firstName: varchar("first_name", { length: 100 }).notNull(), // nombres, o nombre de la empresa
+    lastName: varchar("last_name", { length: 100 }),             // apellidos (solo individuos)
+    idType: idType("id_type").notNull(),
+    idNumber: varchar("id_number", { length: 20 }).notNull(),    // sin guiones; pasaporte en mayúsculas
+    phone: varchar("phone", { length: 20 }).notNull(),           // internacional: +50499998888
+    phone2: varchar("phone2", { length: 20 }),
+    email: varchar("email", { length: 255 }),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  // La misma identificación no se repite (un DNI y un RTN pueden tener los mismos dígitos)
+  (table) => [unique("customers_id_type_id_number_unique").on(table.idType, table.idNumber)],
+);
 
 // Direcciones de un cliente (puede tener varias)
 export const addresses = pgTable(

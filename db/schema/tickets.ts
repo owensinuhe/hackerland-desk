@@ -10,7 +10,7 @@ import {
   index,
 } from "drizzle-orm/pg-core";
 import { user } from "./auth";
-import { services } from "./services";
+import { contracts } from "./contracts";
 import { sites } from "./network";
 
 export const ticketCategory = pgEnum("ticket_category", ["wan", "lan", "tv", "other"]);
@@ -33,9 +33,9 @@ export const tickets = pgTable(
     category: ticketCategory("category").notNull(),
     priority: ticketPriority("priority").default("medium").notNull(),
     status: ticketStatus("status").default("open").notNull(),
-    serviceId: integer("service_id").references(() => services.id, { onDelete: "restrict" }), // falla de un cliente
-    siteId: integer("site_id").references(() => sites.id, { onDelete: "restrict" }), 
-    deviceId: integer("device_id").references(() => devices.id, { onDelete: "set null" }), // equipo con falla         // falla de un nodo
+    contractId: integer("contract_id").references(() => contracts.id, { onDelete: "restrict" }), // falla de un cliente
+    siteId: integer("site_id").references(() => sites.id, { onDelete: "restrict" }),             // falla de un nodo
+    deviceId: integer("device_id").references(() => devices.id, { onDelete: "set null" }),       // equipo con falla
     assignedTo: text("assigned_to").references(() => user.id, { onDelete: "set null" }),
     createdBy: text("created_by")
       .notNull()
@@ -51,7 +51,7 @@ export const tickets = pgTable(
   (table) => [
     index("tickets_status_idx").on(table.status),
     index("tickets_assigned_to_idx").on(table.assignedTo),
-    index("tickets_service_id_idx").on(table.serviceId),
+    index("tickets_contract_id_idx").on(table.contractId),
     index("tickets_site_id_idx").on(table.siteId),
   ],
 );
@@ -78,7 +78,7 @@ export const ticketEvents = pgTable(
 );
 
 export const ticketsRelations = relations(tickets, ({ one, many }) => ({
-  service: one(services, { fields: [tickets.serviceId], references: [services.id] }),
+  contract: one(contracts, { fields: [tickets.contractId], references: [contracts.id] }),
   site: one(sites, { fields: [tickets.siteId], references: [sites.id] }),
   device: one(devices, { fields: [tickets.deviceId], references: [devices.id] }),
   assignee: one(user, {
